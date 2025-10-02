@@ -1,0 +1,338 @@
+# Frontend TODO - Micro CRM for Local Services
+
+## Sprint 1: Foundation + Auth + Clients
+
+### Phase 1: Project Setup & Infrastructure
+
+- [x] **Task 1.1** - Initialize Next.js project
+  - Create new Next.js 14+ project with App Router
+  - Configure TypeScript with strict mode
+  - Setup src directory structure
+  
+- [x] **Task 1.2** - Install and configure Material UI
+  - Install @mui/material and dependencies
+  - Setup theme provider in root layout
+  - Configure emotion cache for SSR
+  - Create custom theme with brand colors
+
+- [x] **Task 1.3** - Setup environment configuration
+  - Create .env.local file structure
+  - Add API base URL configuration
+  - Add authentication provider keys
+
+- [x] **Task 1.4** - Configure code quality tools
+  - Setup ESLint with Next.js and React rules
+  - Configure Prettier with project standards
+  - Add Husky pre-commit hooks
+  - Configure TypeScript path aliases
+
+- [x] **Task 1.5** - Create project folder structure
+  - Setup /app routes structure
+  - Create /components directory (ui, features)
+  - Create /lib directory for utilities
+  - Create /hooks directory for custom hooks
+  - Create /types directory for TypeScript definitions
+
+- [x] **Task 1.6** - Setup API client
+  - Create axios instance with base configuration
+  - Add request interceptor for auth token
+  - Add response interceptor for error handling
+  - Create API service layer structure
+
+---
+
+### Phase 2: Authentication UI
+
+- [ ] **Task 2.1** - Create authentication context
+  - Setup React Context for auth state
+  - Define user type and auth state interface
+  - Create provider component with state management
+  - Add methods for login, logout, and token management
+  
+- [ ] **Task 2.2** - Create authentication API service
+  - Create login API function
+  - Create register API function
+  - Create get current user function
+  - Add proper TypeScript types for requests/responses
+  
+- [ ] **Task 2.3** - Design and implement Login page
+  - Create /login route with page component
+  - Design form layout with Material UI components
+  - Add email and password input fields
+  - Add form validation with error messages
+  - Add loading state during submission
+  
+- [ ] **Task 2.4** - Implement login functionality
+  - Connect form to authentication API
+  - Store JWT token in localStorage or httpOnly cookie
+  - Update auth context on successful login
+  - Redirect to dashboard after login
+  - Handle and display error messages
+  
+- [ ] **Task 2.5** - Design and implement Register page
+  - Create /register route with page component
+  - Design registration form with Material UI
+  - Add email, password, confirm password fields
+  - Add password strength indicator
+  - Add link to switch to login page
+  
+- [ ] **Task 2.6** - Implement registration functionality
+  - Connect form to registration API
+  - Validate passwords match
+  - Auto-login after successful registration
+  - Redirect to dashboard
+  - Handle and display error messages
+  
+- [ ] **Task 2.7** - Create protected route wrapper
+  - Create HOC or middleware for route protection
+  - Check authentication status
+  - Redirect to login if not authenticated
+  - Show loading state while checking auth
+  
+- [ ] **Task 2.8** - Implement logout functionality
+  - Create logout function in auth context
+  - Clear stored tokens
+  - Reset auth state
+  - Redirect to login page
+  
+- [ ] **Task 2.9** - Add persistent authentication
+  - Check for existing token on app load
+  - Validate token with backend
+  - Restore user session if valid
+  - Handle expired tokens gracefully
+
+---
+
+### Phase 3: Layout & Navigation
+
+- [ ] **Task 3.1** - Create main application layout
+  - Design dashboard layout with sidebar and header
+  - Use Material UI Drawer component
+  - Make layout responsive for mobile devices
+  - Add proper spacing and container sizing
+  
+- [ ] **Task 3.2** - Implement navigation sidebar
+  - Create navigation menu with Material UI List
+  - Add navigation items (Clients, Appointments, etc.)
+  - Highlight active route
+  - Add user profile section at bottom
+  
+- [ ] **Task 3.3** - Create header component
+  - Add application title/logo
+  - Add user menu with dropdown
+  - Include logout option in menu
+  - Add mobile menu toggle button
+  
+- [ ] **Task 3.4** - Implement responsive behavior
+  - Make sidebar collapsible on mobile
+  - Add hamburger menu for mobile view
+  - Ensure touch-friendly interaction
+  - Test on different screen sizes
+  
+- [ ] **Task 3.5** - Create dashboard home page
+  - Design overview/welcome screen
+  - Add quick stats cards (total clients, etc.)
+  - Add quick action buttons
+  - Use Material UI Grid for layout
+
+---
+
+### Phase 4: Clients Management UI
+
+- [ ] **Task 4.1** - Create Clients API service
+  - Create getClients function with pagination
+  - Create getClientById function
+  - Create createClient function
+  - Create updateClient function
+  - Create deleteClient function
+  - Add proper TypeScript types
+  
+- [ ] **Task 4.2** - Design Clients list page
+  - Create /clients route with page component
+  - Design table/card layout for client list
+  - Use Material UI Table or DataGrid
+  - Add column headers (name, email, phone, actions)
+  
+- [ ] **Task 4.3** - Implement clients list functionality
+  - Fetch clients from API on component mount
+  - Display clients in table with proper formatting
+  - Add loading state with skeleton or spinner
+  - Handle empty state when no clients exist
+  - Display error messages on API failure
+  
+- [ ] **Task 4.4** - Add pagination to clients list
+  - Implement pagination controls
+  - Add page size selector
+  - Track current page in state
+  - Update URL with pagination parameters
+  - Fetch new data on page change
+  
+- [ ] **Task 4.5** - Add search functionality
+  - Create search input field in header
+  - Debounce search input
+  - Send search query to backend
+  - Update list with search results
+  - Show clear button when searching
+  
+- [ ] **Task 4.6** - Create "Add Client" dialog/modal
+  - Design modal with Material UI Dialog
+  - Create form with name, email, phone, notes fields
+  - Add validation for required fields
+  - Add email format validation
+  - Style form with proper spacing
+  
+- [ ] **Task 4.7** - Implement create client functionality
+  - Connect form to createClient API
+  - Show loading state during submission
+  - Close modal on success
+  - Refresh client list after creation
+  - Display success notification
+  - Handle and display error messages
+  
+- [ ] **Task 4.8** - Create "Edit Client" dialog/modal
+  - Reuse or adapt Add Client dialog
+  - Pre-fill form with existing client data
+  - Update dialog title to "Edit Client"
+  - Add loading state while fetching client details
+  
+- [ ] **Task 4.9** - Implement update client functionality
+  - Connect form to updateClient API
+  - Show loading state during submission
+  - Close modal on success
+  - Update client in list without full refresh
+  - Display success notification
+  - Handle and display error messages
+  
+- [ ] **Task 4.10** - Add delete client functionality
+  - Add delete button/icon to each table row
+  - Show confirmation dialog before deletion
+  - Call deleteClient API on confirmation
+  - Remove client from list on success
+  - Display success notification
+  - Handle and display error messages
+  
+- [ ] **Task 4.11** - Create Client detail page (optional)
+  - Create /clients/[id] route
+  - Display all client information
+  - Show client appointment history
+  - Add edit and delete buttons
+  - Add breadcrumb navigation
+
+---
+
+### Phase 5: UI Polish & UX Improvements
+
+- [ ] **Task 5.1** - Add global loading indicator
+  - Create loading component with Material UI
+  - Show during API calls
+  - Use consistent loading styles
+  
+- [ ] **Task 5.2** - Implement toast notifications
+  - Install notification library (notistack or custom)
+  - Create notification context/hook
+  - Add success notifications for actions
+  - Add error notifications for failures
+  - Position notifications appropriately
+  
+- [ ] **Task 5.3** - Add form validation feedback
+  - Show validation errors below fields
+  - Use Material UI error states
+  - Add helper text for field requirements
+  - Disable submit button until form is valid
+  
+- [ ] **Task 5.4** - Improve error handling UX
+  - Create error boundary components
+  - Design error state pages
+  - Add retry buttons for failed requests
+  - Show user-friendly error messages
+  
+- [ ] **Task 5.5** - Add empty states
+  - Design empty state for client list
+  - Add illustrations or icons
+  - Include call-to-action buttons
+  - Make empty states encouraging
+  
+- [ ] **Task 5.6** - Optimize loading states
+  - Add skeleton screens for tables
+  - Use progressive loading where appropriate
+  - Avoid layout shifts during loading
+  
+- [ ] **Task 5.7** - Add keyboard shortcuts
+  - Implement common shortcuts (Ctrl+K for search)
+  - Add shortcut to open "Add Client" modal
+  - Document shortcuts in help section
+  
+- [ ] **Task 5.8** - Ensure accessibility
+  - Add proper ARIA labels
+  - Ensure keyboard navigation works
+  - Test with screen readers
+  - Add focus indicators
+  - Meet WCAG 2.1 AA standards
+
+---
+
+### Phase 6: Testing & Deployment
+
+- [ ] **Task 6.1** - Manual testing checklist
+  - Test registration flow
+  - Test login flow with valid/invalid credentials
+  - Test logout functionality
+  - Test all client CRUD operations
+  - Test pagination and search
+  - Test responsive behavior on mobile
+  - Test error scenarios
+  
+- [ ] **Task 6.2** - Cross-browser testing
+  - Test in Chrome
+  - Test in Firefox
+  - Test in Safari
+  - Test in Edge
+  - Fix browser-specific issues
+  
+- [ ] **Task 6.3** - Performance optimization
+  - Implement code splitting for routes
+  - Optimize images and assets
+  - Add lazy loading where appropriate
+  - Minimize bundle size
+  
+- [ ] **Task 6.4** - Configure production environment
+  - Setup production environment variables
+  - Configure API URLs for production
+  - Setup proper CSP headers
+  - Enable production optimizations
+  
+- [ ] **Task 6.5** - Prepare for deployment
+  - Create deployment documentation
+  - Test build process
+  - Configure deployment platform (Vercel/Netlify)
+  - Setup custom domain if needed
+
+---
+
+## Future Sprints (Not in Current Scope)
+
+### Sprint 2: Appointments UI
+- [ ] Create appointments calendar view
+- [ ] Implement appointment booking flow
+- [ ] Add time slot selection
+- [ ] Create appointment detail views
+- [ ] Add status management UI
+
+### Sprint 3: Reminders Management
+- [ ] Create reminder preferences page
+- [ ] Add reminder templates management
+- [ ] Display upcoming reminders
+- [ ] Add manual reminder sending
+
+### Sprint 4: Invoicing UI
+- [ ] Create invoice list page
+- [ ] Implement invoice creation form
+- [ ] Add PDF preview and download
+- [ ] Display invoice history per client
+
+### Sprint 5: Subscription & Monetization
+- [ ] Create pricing page
+- [ ] Implement Stripe checkout flow
+- [ ] Add subscription management page
+- [ ] Show plan limits and usage
+- [ ] Add ad display for free tier users
