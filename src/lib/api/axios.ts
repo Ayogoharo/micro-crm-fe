@@ -1,7 +1,7 @@
 import axios from 'axios'
 
 const apiClient = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000/api',
+  baseURL: process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000',
   headers: {
     'Content-Type': 'application/json',
   },
@@ -53,9 +53,9 @@ apiClient.interceptors.response.use(
       }
     } else if (error.request) {
       // Network error
-      console.error('Network error:', error.message)
+      console.error('Network error:', error instanceof Error ? error.message : 'Unknown error')
     } else {
-      console.error('Error:', error.message)
+      console.error('Error:', error instanceof Error ? error.message : 'Unknown error')
     }
     return Promise.reject(error)
   }
