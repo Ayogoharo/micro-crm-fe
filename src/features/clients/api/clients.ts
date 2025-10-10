@@ -1,4 +1,4 @@
-import apiClient from './axios'
+import apiClient from '@/infrastructure/api/axios'
 
 export interface Client {
   id: number

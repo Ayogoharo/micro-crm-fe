@@ -1,4 +1,4 @@
-import apiClient from './axios'
+import apiClient from '@/infrastructure/api/axios'
 
 export interface LoginRequest {
   email: string
@@ -28,17 +28,20 @@ export const authApi = {
   },
 
   register: async (data: RegisterRequest): Promise<AuthResponse> => {
-    const response = await apiClient.post('/auth/register', data)
+    // Backend only accepts email and password
+    const { name: _name, ...registerData } = data
+    const response = await apiClient.post('/auth/register', registerData)
     return response.data
   },
 
   getCurrentUser: async () => {
-    const response = await apiClient.get('/auth/me')
+    const response = await apiClient.get('/auth/profile')
     return response.data
   },
 
   logout: async () => {
-    const response = await apiClient.post('/auth/logout')
-    return response.data
+    // Backend doesn't have logout endpoint - just clear token client-side
+    localStorage.removeItem('token')
+    return { success: true }
   },
 }
