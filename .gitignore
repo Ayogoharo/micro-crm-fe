@@ -46,4 +46,4 @@ next-env.d.ts
 .vscode/
 .idea/
 CLAUDE.md
-docs/roadmap.md
+docs/*.md

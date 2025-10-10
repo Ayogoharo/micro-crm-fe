@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: micro-crm-frontend
+    ports:
+      - "${PORT:-3000}:3000"
+    volumes:
+      # Mount source code for hot reload
+      - .:/app
+      # Prevent node_modules from being overwritten by host
+      - /app/node_modules
+      # Mount .next directory for build cache
+      - ./.next:/app/.next
+    environment:
+      # Next.js environment
+      - NODE_ENV=${NODE_ENV:-development}
+      - NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL}
+      - NEXT_PUBLIC_AUTH_PROVIDER=${NEXT_PUBLIC_AUTH_PROVIDER}
+      # Next.js dev server configuration
+      - WATCHPACK_POLLING=true
+      - CHOKIDAR_USEPOLLING=true
+    env_file:
+      - .env
+    networks:
+      - micro-crm-network
+    restart: unless-stopped
+    stdin_open: true
+    tty: true
+
+networks:
+  micro-crm-network:
+    name: micro-crm-network
+    driver: bridge
