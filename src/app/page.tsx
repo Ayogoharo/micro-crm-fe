@@ -4,7 +4,7 @@ import { useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { Box, Button, Container, Typography, CircularProgress } from '@mui/material'
 import Link from 'next/link'
-import { useAuth } from 'src/contexts/AuthContext'
+import { useAuth } from '@/features/authentication'
 
 export default function Home() {
   const router = useRouter()

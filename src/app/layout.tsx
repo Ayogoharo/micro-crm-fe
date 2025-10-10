@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 import { AppRouterCacheProvider } from '@mui/material-nextjs/v15-appRouter'
 import { ThemeProvider } from '@mui/material/styles'
 import CssBaseline from '@mui/material/CssBaseline'
-import theme from 'src/lib/theme'
-import { AuthProvider } from 'src/contexts/AuthContext'
+import theme from '@/infrastructure/config/theme'
+import { AuthProvider } from '@/features/authentication'
 
 export const metadata: Metadata = {
   title: 'Micro CRM',

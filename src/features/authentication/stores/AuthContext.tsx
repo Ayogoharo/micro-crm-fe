@@ -1,15 +1,15 @@
 'use client'
 
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react'
-import { authApi, AuthResponse } from 'src/lib/api'
+import { authApi, AuthResponse } from '@/features/authentication/api/auth'
 
-interface User {
+export interface User {
   id: number
   email: string
   name?: string
 }
 
-interface AuthContextType {
+export interface AuthContextType {
   user: User | null
   isLoading: boolean
   isAuthenticated: boolean
