@@ -1,8 +1,6 @@
 import type { Metadata } from 'next'
 import { AppRouterCacheProvider } from '@mui/material-nextjs/v15-appRouter'
-import { ThemeProvider } from '@mui/material/styles'
-import CssBaseline from '@mui/material/CssBaseline'
-import theme from '@/infrastructure/config/theme'
+import { ThemeProvider } from '@/infrastructure/config/ThemeContext'
 import { AuthProvider } from '@/features/authentication'
 
 export const metadata: Metadata = {
@@ -16,14 +14,11 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
-      <body>
+    <html lang="en" style={{ overflow: 'hidden' }}>
+      <body style={{ overflow: 'hidden' }}>
         <AppRouterCacheProvider>
-          <ThemeProvider theme={theme}>
-            <AuthProvider>
-              <CssBaseline />
-              {children}
-            </AuthProvider>
+          <ThemeProvider>
+            <AuthProvider>{children}</AuthProvider>
           </ThemeProvider>
         </AppRouterCacheProvider>
       </body>

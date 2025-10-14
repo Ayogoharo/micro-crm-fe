@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   frontend:
     build:
@@ -18,8 +16,12 @@ services:
     environment:
       # Next.js environment
       - NODE_ENV=${NODE_ENV:-development}
-      - NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL}
-      - NEXT_PUBLIC_AUTH_PROVIDER=${NEXT_PUBLIC_AUTH_PROVIDER}
+      # Backend configuration
+      - BACKEND_PORT=${BACKEND_PORT:-4000}
+      - BACKEND_HOST=${BACKEND_HOST:-localhost}
+      # API URL - accessible from browser
+      - NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL:-http://localhost:4000}
+      - NEXT_PUBLIC_AUTH_PROVIDER=${NEXT_PUBLIC_AUTH_PROVIDER:-local}
       # Next.js dev server configuration
       - WATCHPACK_POLLING=true
       - CHOKIDAR_USEPOLLING=true
