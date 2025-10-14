@@ -2,6 +2,24 @@
 
 import { createTheme as muiCreateTheme } from '@mui/material/styles'
 
+// Extend the Palette interface to include custom colors
+declare module '@mui/material/styles' {
+  interface Palette {
+    border: {
+      light: string
+      main: string
+      dark: string
+    }
+  }
+  interface PaletteOptions {
+    border?: {
+      light?: string
+      main?: string
+      dark?: string
+    }
+  }
+}
+
 // Factory function to create theme based on mode
 export function createTheme(mode: 'light' | 'dark') {
   const palette =
@@ -47,6 +65,11 @@ export function createTheme(mode: 'light' | 'dark') {
             primary: '#1e293b',
             secondary: '#64748b',
           },
+          border: {
+            light: 'rgba(0, 0, 0, 0.12)',
+            main: 'rgba(0, 0, 0, 0.23)',
+            dark: 'rgba(0, 0, 0, 0.87)',
+          },
         }
       : {
           primary: {
@@ -88,6 +111,11 @@ export function createTheme(mode: 'light' | 'dark') {
           text: {
             primary: '#f1f5f9',
             secondary: '#94a3b8',
+          },
+          border: {
+            light: 'rgba(255, 255, 255, 0.12)',
+            main: 'rgba(255, 255, 255, 0.23)',
+            dark: 'rgba(255, 255, 255, 0.4)',
           },
         }
 
