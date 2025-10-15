@@ -53,6 +53,20 @@ export function SharedDataGrid({
     '& .MuiDataGrid-columnHeaders': {
       overflowX: 'hidden !important',
     },
+    // Fix icon colors for theme compatibility (sorting and pagination arrows)
+    '& .MuiDataGrid-sortIcon': {
+      color: theme => theme.palette.text.secondary,
+      opacity: 1,
+    },
+    '& .MuiDataGrid-iconButtonContainer .MuiIconButton-root': {
+      color: theme => theme.palette.text.secondary,
+    },
+    '& .MuiDataGrid-footerContainer .MuiIconButton-root': {
+      color: theme => theme.palette.text.primary,
+    },
+    '& .MuiDataGrid-footerContainer .MuiIconButton-root.Mui-disabled': {
+      color: theme => theme.palette.action.disabled,
+    },
     ...sx,
   }
 

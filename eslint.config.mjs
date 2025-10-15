@@ -30,6 +30,14 @@ const eslintConfig = [
       'react-hooks/exhaustive-deps': 'warn',
     },
   },
+  // E2E tests configuration
+  {
+    files: ['e2e/**/*.ts'],
+    rules: {
+      'react-hooks/rules-of-hooks': 'off',
+      '@typescript-eslint/no-explicit-any': 'warn',
+    },
+  },
 ]
 
 export default eslintConfig
