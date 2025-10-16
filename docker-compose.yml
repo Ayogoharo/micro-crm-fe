@@ -5,14 +5,14 @@ services:
       dockerfile: Dockerfile
     container_name: micro-crm-frontend
     ports:
-      - "${PORT:-3000}:3000"
+      - '${PORT:-3000}:3000'
     volumes:
       # Mount source code for hot reload
       - .:/app
       # Prevent node_modules from being overwritten by host
       - /app/node_modules
-      # Mount .next directory for build cache
-      - ./.next:/app/.next
+      # Keep .next directory inside container only (prevents permission issues)
+      - /app/.next
     environment:
       # Next.js environment
       - NODE_ENV=${NODE_ENV:-development}

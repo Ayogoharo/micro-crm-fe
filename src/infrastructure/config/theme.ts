@@ -2,7 +2,31 @@
 
 import { createTheme as muiCreateTheme } from '@mui/material/styles'
 
-// Factory function to create theme based on mode
+/**
+ * Extend MUI Palette to include custom border colors
+ * Used for consistent border styling across the application
+ */
+declare module '@mui/material/styles' {
+  interface Palette {
+    border: {
+      light: string
+      main: string
+      dark: string
+    }
+  }
+  interface PaletteOptions {
+    border?: {
+      light?: string
+      main?: string
+      dark?: string
+    }
+  }
+}
+
+/**
+ * Create MUI theme with custom color palette and typography
+ * Supports both light and dark modes with professional CRM styling
+ */
 export function createTheme(mode: 'light' | 'dark') {
   const palette =
     mode === 'light'
@@ -47,6 +71,11 @@ export function createTheme(mode: 'light' | 'dark') {
             primary: '#1e293b',
             secondary: '#64748b',
           },
+          border: {
+            light: 'rgba(0, 0, 0, 0.12)',
+            main: 'rgba(0, 0, 0, 0.23)',
+            dark: 'rgba(0, 0, 0, 0.87)',
+          },
         }
       : {
           primary: {
@@ -88,6 +117,11 @@ export function createTheme(mode: 'light' | 'dark') {
           text: {
             primary: '#f1f5f9',
             secondary: '#94a3b8',
+          },
+          border: {
+            light: 'rgba(255, 255, 255, 0.12)',
+            main: 'rgba(255, 255, 255, 0.23)',
+            dark: 'rgba(255, 255, 255, 0.4)',
           },
         }
 

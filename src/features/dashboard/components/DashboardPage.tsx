@@ -1,7 +1,6 @@
 'use client'
 
-import { Box, Container, Typography, Card, CardContent, Paper } from '@mui/material'
-import Grid from '@mui/material/Grid'
+import { Box, Container, Typography, Card, CardContent, Paper, Grid } from '@mui/material'
 import ProtectedRoute from '@/shared/components/ProtectedRoute'
 import { MainLayout } from '@/shared/components/layout'
 import { useAuth } from '@/features/authentication'
