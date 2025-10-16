@@ -67,6 +67,13 @@ export function SharedDataGrid({
     '& .MuiDataGrid-footerContainer .MuiIconButton-root.Mui-disabled': {
       color: theme => theme.palette.action.disabled,
     },
+    // Make entire row clickable (not just cells)
+    '& .MuiDataGrid-row': {
+      cursor: otherProps.onRowClick ? 'pointer' : 'default',
+    },
+    '& .MuiDataGrid-cell': {
+      cursor: otherProps.onRowClick ? 'pointer' : 'default',
+    },
     ...sx,
   }
 

@@ -3,7 +3,7 @@
 import { useState, useEffect, useMemo, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
 import { Box, Container, Typography, Button, Alert } from '@mui/material'
-import { GridColDef } from '@mui/x-data-grid'
+import { GridColDef, GridRowParams } from '@mui/x-data-grid'
 import AddIcon from '@mui/icons-material/Add'
 import ProtectedRoute from '@/shared/components/ProtectedRoute'
 import { MainLayout } from '@/shared/components/layout'
@@ -11,6 +11,10 @@ import { SharedDataGrid } from '@/shared/components/DataGrid'
 import { SearchBar } from '@/shared/components/SearchBar'
 import { clientsApi, Client } from '@/features/clients'
 
+/**
+ * Client list page with server-side pagination and search
+ * Displays clients in a data grid, allows navigation to detail/create pages
+ */
 export default function ClientsPage() {
   const router = useRouter()
   const [clients, setClients] = useState<Client[]>([])
@@ -23,6 +27,7 @@ export default function ClientsPage() {
   const [rowCount, setRowCount] = useState(0)
   const [searchQuery, setSearchQuery] = useState('')
 
+  /** Grid column definitions for client data */
   const columns: GridColDef<Client>[] = useMemo(
     () => [
       {
@@ -54,6 +59,7 @@ export default function ClientsPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [paginationModel.page, paginationModel.pageSize, searchQuery])
 
+  /** Fetch clients from API with current pagination and search params */
   const fetchClients = async () => {
     try {
       setLoading(true)
@@ -73,17 +79,20 @@ export default function ClientsPage() {
     }
   }
 
+  /** Handle search query change and reset to first page */
   const handleSearch = useCallback((query: string) => {
     setSearchQuery(query)
     // Reset to first page when searching
     setPaginationModel(prev => ({ ...prev, page: 0 }))
   }, [])
 
+  /** Navigate to create client page */
   const handleCreateClient = () => {
     router.push('/clients/create')
   }
 
-  const handleRowClick = (params: { id: string | number }) => {
+  /** Navigate to client detail page on row click */
+  const handleRowClick = (params: GridRowParams) => {
     router.push(`/clients/${params.id}`)
   }
 
@@ -153,11 +162,6 @@ export default function ClientsPage() {
               userId: false,
               createdAt: false,
               updatedAt: false,
-            }}
-            sx={{
-              '& .MuiDataGrid-row': {
-                cursor: 'pointer',
-              },
             }}
           />
         </Container>

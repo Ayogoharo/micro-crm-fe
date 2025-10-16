@@ -19,6 +19,10 @@ import ProtectedRoute from '@/shared/components/ProtectedRoute'
 import { MainLayout } from '@/shared/components/layout'
 import { clientsApi, CreateClientRequest } from '@/features/clients'
 
+/**
+ * Create client page with form validation
+ * Collects client details and submits to API
+ */
 export default function CreateClientPage() {
   const router = useRouter()
   const [formData, setFormData] = useState<CreateClientRequest>({
@@ -31,6 +35,7 @@ export default function CreateClientPage() {
   const [loading, setLoading] = useState(false)
   const [generalError, setGeneralError] = useState<string | null>(null)
 
+  /** Validate form fields and return true if valid */
   const validateForm = (): boolean => {
     const newErrors: Record<string, string> = {}
 
@@ -46,6 +51,7 @@ export default function CreateClientPage() {
     return Object.keys(newErrors).length === 0
   }
 
+  /** Create change handler for form field and clear errors */
   const handleChange =
     (field: keyof CreateClientRequest) =>
     (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -63,6 +69,7 @@ export default function CreateClientPage() {
       }
     }
 
+  /** Validate and submit form to create new client */
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
 
@@ -101,6 +108,7 @@ export default function CreateClientPage() {
     }
   }
 
+  /** Navigate back to clients list */
   const handleCancel = () => {
     router.push('/clients')
   }

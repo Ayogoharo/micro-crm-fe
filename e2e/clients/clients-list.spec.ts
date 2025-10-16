@@ -68,23 +68,32 @@ test.describe('Clients List Page', () => {
     // Wait for data grid to load
     await page.waitForSelector('[role="grid"]', { timeout: 10000 })
 
-    // Get initial row count (MUI DataGrid uses role="row")
-    const initialRows = await page.locator('[role="row"][data-id]').count()
-    expect(initialRows).toBeGreaterThan(0)
-
-    // Search for a specific client
+    // Search for a specific client that will have exactly 1 match
     const searchInput = page.locator('input[placeholder*="Search"]')
-    await searchInput.fill('Client 1')
+    await searchInput.fill('Test Client 15')
 
     // Wait for debounce and filtering
     await page.waitForTimeout(1500)
 
+    // Wait for the specific result to appear
+    await page.waitForSelector('[role="gridcell"]:has-text("Test Client 15")', { timeout: 5000 })
+
     // Get filtered row count
     const filteredRows = await page.locator('[role="row"][data-id]').count()
 
-    // Should show fewer results (clients matching "Client 1")
-    expect(filteredRows).toBeLessThan(initialRows)
-    expect(filteredRows).toBeGreaterThan(0)
+    // Should show exactly 1 result ("Test Client 15")
+    expect(filteredRows).toBe(1)
+
+    // Verify the search term appears in the visible results
+    const visibleText = await page.locator('[role="gridcell"]').first().textContent()
+    expect(visibleText).toContain('Test Client 15')
+
+    // Clear search to verify it shows more results
+    await searchInput.clear()
+    await page.waitForTimeout(1500)
+
+    const clearedRows = await page.locator('[role="row"][data-id]').count()
+    expect(clearedRows).toBeGreaterThan(filteredRows)
   })
 
   test('should display pagination controls', async ({ page }) => {
@@ -120,12 +129,16 @@ test.describe('Clients List Page', () => {
     // Wait for data grid to load
     await page.waitForSelector('[role="grid"]', { timeout: 10000 })
 
-    // Get first client row (MUI DataGrid)
+    // Wait for rows to be ready (ensure hydration is complete)
     const firstRow = page.locator('[role="row"][data-id]').first()
-    await firstRow.click()
+    await firstRow.waitFor({ state: 'visible', timeout: 5000 })
 
-    // Wait for navigation
-    await page.waitForTimeout(1000)
+    // Wait a bit for JavaScript to fully hydrate
+    await page.waitForTimeout(500)
+
+    // Click row and wait for navigation
+    await firstRow.click()
+    await page.waitForURL(/\/clients\/[a-f0-9-]+/, { timeout: 5000 })
 
     // Verify navigation to detail page
     const currentUrl = page.url()

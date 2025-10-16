@@ -12,12 +12,18 @@ test.describe('Client Detail Page', () => {
 
     // Navigate to clients page and open first client
     await page.goto('/clients')
-    await page.waitForSelector('table tbody tr', { timeout: 10000 })
 
-    // Click first client to view details
-    const firstRow = page.locator('table tbody tr').first()
+    // Wait for DataGrid to load
+    await page.waitForSelector('[role="grid"]', { timeout: 10000 })
+
+    // Click first client row to view details (MUI DataGrid)
+    const firstRow = page.locator('[role="row"][data-id]').first()
+    await firstRow.waitFor({ state: 'visible', timeout: 5000 })
+    await page.waitForTimeout(500)
     await firstRow.click()
-    await page.waitForTimeout(1000)
+
+    // Wait for navigation to detail page
+    await page.waitForURL(/\/clients\/[a-f0-9-]+/, { timeout: 5000 })
   })
 
   test('should display client detail page', async ({ page }) => {

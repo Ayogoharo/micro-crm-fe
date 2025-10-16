@@ -2,7 +2,10 @@
 
 import { createTheme as muiCreateTheme } from '@mui/material/styles'
 
-// Extend the Palette interface to include custom colors
+/**
+ * Extend MUI Palette to include custom border colors
+ * Used for consistent border styling across the application
+ */
 declare module '@mui/material/styles' {
   interface Palette {
     border: {
@@ -20,7 +23,10 @@ declare module '@mui/material/styles' {
   }
 }
 
-// Factory function to create theme based on mode
+/**
+ * Create MUI theme with custom color palette and typography
+ * Supports both light and dark modes with professional CRM styling
+ */
 export function createTheme(mode: 'light' | 'dark') {
   const palette =
     mode === 'light'

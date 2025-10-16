@@ -29,9 +29,14 @@ import { MainLayout } from '@/shared/components/layout'
 import { clientsApi, Client, UpdateClientRequest } from '@/features/clients'
 
 interface ClientDetailPageProps {
+  /** UUID of the client to display/edit */
   clientId: string
 }
 
+/**
+ * Client detail page with view and edit modes
+ * Allows viewing client info, editing fields, and deleting the client
+ */
 export default function ClientDetailPage({ clientId }: ClientDetailPageProps) {
   const router = useRouter()
   const [client, setClient] = useState<Client | null>(null)
@@ -48,6 +53,7 @@ export default function ClientDetailPage({ clientId }: ClientDetailPageProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [clientId])
 
+  /** Fetch client data from API and populate form */
   const fetchClient = async () => {
     try {
       setLoading(true)
@@ -68,10 +74,12 @@ export default function ClientDetailPage({ clientId }: ClientDetailPageProps) {
     }
   }
 
+  /** Switch to edit mode */
   const handleEditClick = () => {
     setIsEditMode(true)
   }
 
+  /** Cancel edit mode and reset form to original values */
   const handleCancelEdit = () => {
     setIsEditMode(false)
     // Reset form data to original client data
@@ -87,6 +95,7 @@ export default function ClientDetailPage({ clientId }: ClientDetailPageProps) {
     router.push(`/clients/${clientId}`)
   }
 
+  /** Save changes to the client via API */
   const handleSave = async () => {
     if (!client) return
 
@@ -106,14 +115,17 @@ export default function ClientDetailPage({ clientId }: ClientDetailPageProps) {
     }
   }
 
+  /** Open delete confirmation dialog */
   const handleDeleteClick = () => {
     setDeleteDialogOpen(true)
   }
 
+  /** Close delete confirmation dialog */
   const handleDeleteCancel = () => {
     setDeleteDialogOpen(false)
   }
 
+  /** Delete client and navigate back to list */
   const handleDeleteConfirm = async () => {
     try {
       setDeleting(true)
@@ -130,6 +142,7 @@ export default function ClientDetailPage({ clientId }: ClientDetailPageProps) {
     }
   }
 
+  /** Create change handler for form field updates */
   const handleInputChange =
     (field: keyof UpdateClientRequest) => (event: React.ChangeEvent<HTMLInputElement>) => {
       setFormData(prev => ({
@@ -138,6 +151,7 @@ export default function ClientDetailPage({ clientId }: ClientDetailPageProps) {
       }))
     }
 
+  /** Navigate back to clients list */
   const handleBack = () => {
     router.push('/clients')
   }

@@ -47,6 +47,8 @@ next-env.d.ts
 
 # IDE
 .vscode/
-.idea/
+
+# Claude Code configuration and workspace
 CLAUDE.md
-docs/*.md
+.claude/
+.claude-workspace/
